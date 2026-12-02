@@ -30,3 +30,5 @@ for i in range(3):
     count_arr[least_common] = 999
 
 print(answer)
+
+file.close

@@ -24,3 +24,5 @@ for i in range(3):
     count_arr[most_common] = 0
 
 print(answer)
+
+file.close()
