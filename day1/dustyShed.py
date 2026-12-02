@@ -1,21 +1,26 @@
-# Source - https://stackoverflow.com/a/48124233
-# Posted by akhilsp, modified by community. See post 'Timeline' for change history
-# Retrieved 2026-12-01, License - CC BY-SA 4.0
+# all ids are less than 1000, could use big list
+count_arr = [0] * 1000
+answer = 1
 
-counter = 0
-
+# parse file
 file = open('input.txt','r')
 input_list = file.readlines()
 
+# fill the array
 for i in input_list:
-    print("Entered For")
-    print(i)
+    count_arr[int(i)] = count_arr[int(i)] + 1
 
-    counter = counter + 1
-    if counter >= 10:
-        break
+# construct answer
+for i in range(3):
 
+    # find the most common number
+    largest_occurrence = max(count_arr)
+    most_common = count_arr.index(largest_occurrence)
 
+    # muliply the answer by its index
+    answer = answer * most_common
 
+    # kill the index
+    count_arr[most_common] = 0
 
-
+print(answer)
