@@ -44,19 +44,19 @@ for i in range(grid_side_length):
                 # if we got here this is a tree square
                 num_tree_squares = num_tree_squares + 1
 
-.#...
-....#
-.....
-#....
-...#.
+#   .#...
+#   ....#
+#   .....
+#   #....
+#   ...#.
 
 # across = 3
 # down = 1
 
 # 1 move along, find he top
 # 2 crawl 1 right and 1 donwn
-
-ahh = True
+# 3 apply same crawl vector from the place of the last tree
+# 4 if u get all corners, that a rotated square
 
 # now parse through it for rotated squares
 for i in range(grid_side_length):
@@ -65,24 +65,18 @@ for i in range(grid_side_length):
         # found a tree - count it as corner 1
         if grid[i][j] == '#':
 
-            across = 0
-            down = 0
-
-            while ahh:
-                across = across + 1
-                while ahh:
-                    down = down + 1
+            for across in range(1, grid_side_length):
+                for down in range(1, grid_side_length):
 
                     # corner 2
 
                     pointer_x = j + across
                     pointer_y = i + down
 
-                    if pointer_x >= grid_side_length or pointer_x >= grid_side_length:
-                        ahh = False
-                        break
+                    if pointer_x < 0 or pointer_x >= grid_side_length or pointer_y < 0 or pointer_y >= grid_side_length:
+                        continue
                     
-                    if grid[pointer_x][pointer_y] != '#':
+                    if grid[pointer_y][pointer_x] != '#':
                         continue
 
                     # corner 3
@@ -90,11 +84,10 @@ for i in range(grid_side_length):
                     pointer_x = pointer_x - down
                     pointer_y = pointer_y + across
 
-                    if pointer_x >= grid_side_length or pointer_x >= grid_side_length:
-                        ahh = False
-                        break
+                    if pointer_x < 0 or pointer_x >= grid_side_length or pointer_y < 0 or pointer_y >= grid_side_length:
+                        continue
                     
-                    if grid[pointer_x][pointer_y] != '#':
+                    if grid[pointer_y][pointer_x] != '#':
                         continue
 
                     # corner 4
@@ -102,11 +95,10 @@ for i in range(grid_side_length):
                     pointer_x = pointer_x - across
                     pointer_y = pointer_y - down
 
-                    if pointer_x >= grid_side_length or pointer_x >= grid_side_length:
-                        ahh = False
-                        break
+                    if pointer_x < 0 or pointer_x >= grid_side_length or pointer_y < 0 or pointer_y >= grid_side_length:
+                        continue
                     
-                    if grid[pointer_x][pointer_y] != '#':
+                    if grid[pointer_y][pointer_x] != '#':
                         continue
 
                     # if we got here this is a tree square
